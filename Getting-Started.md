@@ -22,13 +22,13 @@ There are 2 ways to do an action as the super user: `sudo` and `su`. It is recom
 ```console
 sudo [program] [arguments...]
 ```
-`sudo` stands for: super user do. It allows you to run another program as the super user, but does not keep you logged in as the super user.
+Stands for: super user do. It allows you to run another program as the super user, but does not keep you logged in as the super user.
 
 ### `su`
-`su` allows you to log in as the super user and do actions as it. Use `logout` to logout when you are done with the actions
+Allows you to log in as the super user and do actions as it. Use `logout` to logout when you are done with the actions
 
 ### `password`
-`password` Allows you to change the super user password, requires you to enter the current password.
+Allows you to change the super user password, requires you to enter the current password.
 
 ## File system tree
 
