@@ -6,9 +6,23 @@ PeterOS uses a IP like system
 
 ### Local setup
 
-To set up a computer to access an existing network insure the computer has modem connected to the network (ie. ender modem to connect to wireless global network). Then run `net.init()` to connect and request and IP address. `net.init()` is called automatically by most programs that use the net package.
+To set up a computer to access an existing network insure the computer has modem connected to the network (ie. ender modem to connect to wireless global network). Most programs automatic initialize the net module if it is not yet when they need it. However, you can do it manually by running `net.init()`.
 
-Once the computer has received an IP address from a DHCP server on the network, it can then talk to any other computer on the network via the receiver's IP address.
+Once the computer has an IP address, it can then talk to any other computer on the network via the receiver's IP address, and to other networks via Network Address Transversal.
+
+#### Dynamic IP assignment
+
+Dynamic assignment is the default, and unless and IP is provided when initializing the module attempts one will be requested.
+
+#### Static IP assignment
+
+If you want (or need) to assign a static address to a computer, you can pass the address in numeric as the second parameter, ie. `net.init(nil, address)`
+
+> [!WARNING]
+> DNS functionality may not work with static IP assignment
+
+> [!WARNING]
+> When using static IP assignment, **you** are responsible for ensuring that every computer has a unique IP address
 
 ### Global Network Setup
 
