@@ -1,21 +1,30 @@
-## Installation & Setup
+## Installation
 
-In the default CC shell run
+To install PeterOS, run the following command in the computer craft shell and follow the onscreen prompts:
 ```console
 wget run https://raw.githubusercontent.com/Platratio34/peterOS/master/networkInstaller.lua
 ```
-It will probably error, if so reboot the computer and run
+If it errors, ie. if red text appears on the screen and the last line in the shell you see is `>`, then reboot the computer and run:
 ```console
 osUpdate y
 ```
-and enter `root` as the password
+When prompted for a password, enter `root` and press enter.
+
+The operating system should not be installed.
+If it has, it should say:
+```console
+Starting PeterOS
+Finished Loading PeterOS Vx.x
+
+home>
+```
+If not, consult the [FAQ](https://github.com/Platratio34/peterOS/wiki/FAQ) for help solving the error on screen.
 
 ## Super User
 
 PeterOS has a user-like system that means that certain actions, like installing programs, require being the super user to do.
 The default password for the super user is `root` and can be changed with `password`
-
-There are 2 ways to do an action as the super user: `sudo` and `su`. It is recommended to use `sudo` over `su` so that only actions that need it are run with the super user permissions.
+To run an action as the super user use `sudo`.
 
 ### `sudo`
 
@@ -23,9 +32,6 @@ There are 2 ways to do an action as the super user: `sudo` and `su`. It is recom
 sudo [program] [arguments...]
 ```
 Stands for: super user do. It allows you to run another program as the super user, but does not keep you logged in as the super user.
-
-### `su`
-Allows you to log in as the super user and do actions as it. Use `logout` to logout when you are done with the actions
 
 ### `password`
 Allows you to change the super user password, requires you to enter the current password.
