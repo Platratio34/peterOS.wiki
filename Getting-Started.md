@@ -13,7 +13,7 @@ and enter `root` as the password
 ## Super User
 
 PeterOS has a user-like system that means that certain actions, like installing programs, require being the super user to do.
-The default password for the super user is `sudo` and can be changed with `password`
+The default password for the super user is `root` and can be changed with `password`
 
 There are 2 ways to do an action as the super user: `sudo` and `su`. It is recommended to use `sudo` over `su` so that only actions that need it are run with the super user permissions.
 
