@@ -143,15 +143,25 @@ Once the network is up and running, you can domain name records to the server by
 Records can be edited by creating a new record with the same hostname.
 
 > [!TIP]
-> DNS records will automatically be created if computers report a hostname when getting their IP address, with a `.lan` appended.
+> DNS records will automatically be created on non-global networks if computers report a hostname when getting their IP address, with a `.lan` appended.
 
 ## Advanced
 
+### IP Addresses
+
+IP address under IPV4 (the scheme that PeterOS uses) are made up of 4 octets (groups of 8 bits, or 2 hex digest) witch represent both the host and subnet address of the computer.
+IP addresses are often written as 4 numbers speared by periods such as `192.168.0.0`, however the save address can be written in hex as `0xc0a80000` or `3232235520` in combined decimal.
+
+For technical reasons, many aspects of the networking packages store IP addresses as combined decimal numbers.
+However, there are functions in the package to easily interchange between formats: `net.ipFormat(ip)` turns a numeric IP address into an IPV4 address string, and `net.ipToNumber(ip)` turns an IPV4 string to a numeric address.
+
 ### Address spaces
 
-Every network has an address space, often written as `x.x.x.x/y` where `y` indicates the number of bits in the host portion of the IP address.
+Every network has an address space, often written as `x.x.x.x/y`, where `x.x.x.x` is the base address, and `y` indicates the number of bits in the host portion of the IP address.
 
 For example `192.168.0.0/16` indicates that the base address is `192.168.0.0` with a subnet mask of `255.255.0.0`. This means that the last 2 octets of the IP address are used for assigning addresses in the address space (`192.168.0.0` - `192.168.255.255`), although the highest address is reserved for broadcast (also address `-1` for PeterOS)
+
+Some address spaces are reserved for specific purposes, see the [Reserved IP Addresses](https://en.wikipedia.org/wiki/Reserved_IP_addresses) IPV4 table for specifics.
 
 ### Network Address Transversal (NAT)
 
