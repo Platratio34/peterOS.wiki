@@ -149,7 +149,7 @@ If you are not using the default subnet address space of `192.168.0.0/16`, you n
 
 - `mask` is the subnet mask, ie. for a subnet of `10.0.0.0/8` the mask would be would be `4278190080` (`0xff000000` - `255.0.0.0`)
 - `baseAddr`, `addr`, and `dns` need to be set to the base address of the subnet (ie. `10.0.0.0` for subnet `10.0.0.0/8`)
-- `defGateway` needs to be set the the **LOCAL** address of the NAT (usually one higher than `dns`: for example `192.168.0.1`)
+- `defGateway` needs to be set the the **LOCAL** address of the NAT (usually one higher than `dns`: for example `10.0.0.1`)
 
 In addition, it is recommend to change `adminPass`, as anyone with access to the network could try the default password to maliciously set DNS records.
 
@@ -172,7 +172,7 @@ Records can be edited by creating a new record with the same hostname.
 ### IP Addresses
 
 IP address under IPV4 (the scheme that PeterOS uses) are made up of 4 octets (groups of 8 bits, or 2 hex digits) witch represent both the host and subnet address of the computer.
-IP addresses are often written as 4 numbers speared by periods such as `192.168.0.0`, however the save address can be written in hex as `0xc0a80000` or `3232235520` in combined decimal.
+IP addresses are often written as 4 numbers speared by periods such as `192.168.0.0`, however the same address can be written in hex as `0xc0a80000`, or `3232235520` in combined decimal.
 
 For technical reasons, many aspects of the networking packages store IP addresses as combined decimal numbers.
 However, there are functions in the package to easily interchange between formats: `net.ipFormat(ip)` turns a numeric IP address into an IPV4 address string, and `net.ipToNumber(ip)` turns an IPV4 string to a numeric address.
