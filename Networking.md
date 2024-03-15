@@ -165,7 +165,7 @@ Then navigate to the DNS page, and click the `Add Record` button. The fields are
 Records can be edited by creating a new record with the same hostname.
 
 > [!TIP]
-> DNS records will automatically be created on non-global networks if computers report a hostname when getting their IP address, with a `.lan` appended.
+> DNS records will automatically be created on non-global networks if computers report a hostname when getting their IP address. The domain will be the hostname with a `.lan` appended.
 
 ## Advanced
 
