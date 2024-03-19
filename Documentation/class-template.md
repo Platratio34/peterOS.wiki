@@ -1,9 +1,12 @@
-# Class: ``
+# Class: `class`
 
 
 
-## Constructor: `_G.pos.()`
+## Constructor: `_G.class()`
+Description
 
+#### Parameters
+- `name: type` - Description
 
 ## Fields
 | Variable | Description |
@@ -29,10 +32,7 @@ Queue:__init__(): nil
 Description
 
 #### Parameters
-- `name: type` - Decryption
-
-#### Returns
-- `name: type` - Decryption
+- `name: type` - Description
 
 ---
 
@@ -43,9 +43,9 @@ Queue:func(): return
 Description
 
 #### Parameters
-- `name: type` - Decryption
+- `name: type` - Description
 
 #### Returns
-- `name: type` - Decryption
+- `name: type` - Description
 
 ---

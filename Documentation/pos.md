@@ -33,6 +33,8 @@ _G.pos
 
 [`Logger`](pos.Logger)
 
+[`LoggerLevel`](pos.Logger#LoggerLevel)
+
 [`Parser`](pos.Parser)
 
 [`Queue`](pos.Queue)
