@@ -16,7 +16,7 @@ _G.net
 | [`getIPMask()`](#getIPMask) | `number` | Get the address mask of the local network (numeric) |
 | [`getMsgId()`](#getMsgId) | `number` | Get the current message ID |
 | [`useMsgId()`](#useMsgId) | `number` | Increment and return the current message ID |
-| [`realizeHostname(hostname)`](#realizeHostname) | `string\|NetAddress` | Gets the IP address associated with a given hostname |
+| [`realizeHostname(hostname)`](#realizeHostname) | `NetAddress` | Gets the IP address associated with a given hostname |
 | [`getModem(side)`](#getModem) | `table?` | Get a modem on side, and add network functions |
 | [`getHostname()`](#getHostname) | `string` | Returns the network hostname of the computer |
 | [`setHostname(new)`](#setHostname) | `boolean` | Sets the network hostname of the computer |
@@ -35,6 +35,8 @@ _G.net
 | [`registerMsgHandler(func)`](#registerMsgHandler) | `number` | Register a message handler |
 | [`unregisterMsgHandler(id)`](#unregisterMsgHandler) | `nil` | Unregister a message handler |
 | [`getCIDofNetHandlers()`](#getCIDofNetHandlers) | `number` | Get the id of the next message handler |
+| [`multicastSubscribe(ip, handler)`](#multicastSubscribe) | `integer` | Subscribe to a multicast group |
+| [`multicastUnsubscribe(ip, id)`](#multicastUnsubscribe) | `nil` | Remove a multicast subscription, uses ID from subscription |
 | [`stringMessage(msg)`](#stringMessage) | `string` | Returns a string version of the message for debug and logging |
 | [`open(port)`](#open) | `nil` | Open the modem on port |
 | [`ping(dest)`](#ping) | `nil` | Ping destination and print time |
@@ -54,6 +56,10 @@ _G.net
 [`NetMessage`](#NetMessage)
 
 [`NetAddress`](#NetAddress)
+
+## Sub-Modules
+
+[`sockets`](#https://github.com/Platratio34/peterOS/wiki/net.sockets)
 
 # Detail
 
@@ -97,7 +103,7 @@ Format a numeric IPV4 in the the standard format
 
 ### `ipToNumber`
 ```lua
-net.ipToNumber(ip): NetAddress
+net.ipToNumber(ip: string|NetAddress): NetAddress
 ```
 Turns an IP string into a numerical IP address
 
@@ -155,7 +161,7 @@ Increment and return the current message ID
 
 ### `realizeHostname`
 ```lua
-net.realizeHostname(hostname): string|NetAddress
+net.realizeHostname(hostname: string|NetAddress): NetAddress
 ```
 Gets the IP address associated with a given hostname
 
@@ -168,12 +174,12 @@ Gets the IP address associated with a given hostname
 
 ### `getModem`
 ```lua
-net.getModem(side): table?
+net.getModem(side: 'front'|'back'|'left'|'right'|'top'|'bottom'): table?
 ```
 Get a modem on side, and add network functions
 
 #### Parameters
-- `side: string` - Side of computer: `front`, `back`, `left`, `right`, `top`, `bottom`
+- `side: 'front'|'back'|'left'|'right'|'top'|'bottom'` - Side of computer
 
 #### Returns
 - `modem: table?` - Modem handle
@@ -193,7 +199,7 @@ Returns the network hostname of the computer
 
 ### `setHostname`
 ```lua
-net.setHostname(new): boolean
+net.setHostname(new: string): boolean
 ```
 Sets the network hostname of the computer.
 Returns if setting the hostname succeeded
@@ -233,13 +239,13 @@ Gets the currently used modem
 
 ### `setup`
 ```lua
-net.setup(mdm, ip): boolean
+net.setup(mdm: table?, ip: number?): boolean
 ```
 Setup the network module, returns false on a failure
 
 #### Parameters
-- `mdm: table|nil` - *(Optional)* Primary modem
-- `ip: number|nil` - *(Optional)* Numeric IP address 
+- `mdm: table?` - *(Optional)* Primary modem
+- `ip: number?` - *(Optional)* Numeric IP address 
 
 #### Returns
 - `setup: boolean` - If the module is not setup
@@ -248,13 +254,13 @@ Setup the network module, returns false on a failure
 
 ### `send`
 ```lua
-net.send(port, dest, msgType, body): number
+net.send(port: number, dest: string|NetAddress, msgType: string, body: nil|table|string): number
 ```
 Send a message with a type header
 
 #### Parameters
 - `port: number` - Network port for message (see [`net.standardPorts`](#standardPorts))
-- `dest: number|string` - Destination IP address, HW address, or hostname
+- `dest: string|NetAddress` - Destination IP address, HW address, or hostname
 - `msgType: string` - Message type
 - `body: nil|table|string` - Message body
 
@@ -264,7 +270,7 @@ Send a message with a type header
 
 ### `sendSync`
 ```lua
-net.sendSync(port, dest, msgType, body, timeout): NetMessage|string
+net.sendSync(port: number, dest: string|NetAddress, msgType: string, body: nil|table|string, timeout: number?): NetMessage|string
 ```
 Send a message with a type header, and waits for the reply.
 Returns the message, `"setup_fail"`, `"sent_fail"`, or `"timeout"` after timeout
@@ -274,7 +280,7 @@ Returns the message, `"setup_fail"`, `"sent_fail"`, or `"timeout"` after timeout
 - `dest: number|string` - Destination IP address, HW address, or hostname
 - `msgType: string` - Message type
 - `body: nil|table|string` - Message body
-- `timeout: number|nil` - Reply timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
+- `timeout: number?` - Reply timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
 
 #### Returns
 - `rsp: NetMessage|string` - Response message, or error string
@@ -283,7 +289,7 @@ Returns the message, `"setup_fail"`, `"sent_fail"`, or `"timeout"` after timeout
 
 ### `sendAdv`
 ```lua
-net.sendAdv(port, dest, head, body): number
+net.sendAdv(port: number, dest: NetAddress|string, head: NetMessage.Header, body: nil|table|string): number
 ```
 Send a message with a custom header
 
@@ -300,7 +306,7 @@ Send a message with a custom header
 
 ### `sendAdvSync`
 ```lua
-net.sendAdvSync(port, dest, head, body, timeout): NetMessage|string
+net.sendAdvSync(port: number, dest: NetAddress|string, head: NetMessage.Header, body: nil|table|string, timeout: number?): NetMessage|string
 ```
 Send a message with a custom header, and waits for the reply.
 Returns the message, `"setup_fail"`, `"send_fail"`, or `"timeout"` after timeout
@@ -310,7 +316,7 @@ Returns the message, `"setup_fail"`, `"send_fail"`, or `"timeout"` after timeout
 - `dest: NetAddress|string` - Destination IP address, HW address, or hostname
 - `head: NetMessage.Header` - Message header, should include type parameter
 - `body: nil|table|string` - Message body
-- `timeout: number|nil` - Reply timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
+- `timeout: number?` - Reply timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
 
 #### Returns
 - `rsp: NetMessage|string` - Response message, or error string
@@ -319,7 +325,7 @@ Returns the message, `"setup_fail"`, `"send_fail"`, or `"timeout"` after timeout
 
 ### `reply`
 ```lua
-net.reply(port, old, head, body): number
+net.reply(port: number, old: NetMessage, head: NetMessage.Header, body: nil|table|string): number
 ```
 Reply to a message
 
@@ -336,13 +342,13 @@ Reply to a message
 
 ### `waitForMsg`
 ```lua
-net.waitForMsg(port, time): NetMessage|string
+net.waitForMsg(port: number, time: number?): NetMessage|string
 ```
 Waits for a message on a particular port, with a timeout
 
 #### Parameters
 - `port: number` - Network port to listen on (`-1` for any)
-- `time: nil|number` - Timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
+- `time: number?` - *(Optional)* Timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
 
 #### Returns
 - `rsp: NetMessage|string` - Message or error string
@@ -351,7 +357,7 @@ Waits for a message on a particular port, with a timeout
 
 ### `waitForMsgAdv`
 ```lua
-net.waitForMsgAdv(port, time, check): NetMessage|string
+net.waitForMsgAdv(port: number, time: number, check: fun(msg: NetMessage): boolean): NetMessage|string
 ```
 Waits for a message on a particular port, with a timeout.
 
@@ -360,7 +366,7 @@ Check function should return true on the message you want, and takes the message
 #### Parameters
 - `port: number` - Network port to listen on (`-1` for any)
 - `time: number` - Timeout in seconds
-- `check: function` - Message check function, takes message as parameter, and returns continue waiting
+- `check: fun(msg: NetMessage): boolean` - Message check function, takes message as parameter, and returns continue waiting
 
 #### Returns
 - `rsp: NetMessage|string` - Message or error string
@@ -380,15 +386,15 @@ end)
 
 ### `waitForMsgAll`
 ```lua
-net.waitForMsgAll(check, time): NetMessage|string
+net.waitForMsgAll(check: fun(port: number, msg: NetMessage): boolean, time: number?): NetMessage|string
 ```
 Waits for a message based on the check function, or a timeout.
 
 Check function takes the port and message.
 
 #### Parameters
-- `check: function` - Message check function, takes message as parameter, and returns continue waiting
-- `time: number` - Timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
+- `check: fun(port: number, msg: NetMessage): boolean` - Message check function, takes message as parameter, and returns continue waiting
+- `time: number?` - Timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
 
 #### Returns
 - `rsp: string|NetMessage` - Message or error string
@@ -408,7 +414,7 @@ end)
 
 ### `validMsg`
 ```lua
-net.validMsg(port, message): boolean
+net.validMsg(port: number, message: table): boolean
 ```
 Checks is a modem message is a valid network message
 
@@ -423,12 +429,12 @@ Checks is a modem message is a valid network message
 
 ### `registerMsgHandler`
 ```lua
-net.registerMsgHandler(func): number
+net.registerMsgHandler(func: fun(msg: NetMessage)): number
 ```
 Register a message handler
 
 #### Parameters
-- `func: function` - Handler function, takes a message object
+- `func: fun(msg: NetMessage)` - Handler function, takes a message object
 
 #### Returns
 - `id: number` - Handler Id, used to un-register handlers
@@ -448,7 +454,7 @@ end)
 
 ### `unregisterMsgHandler`
 ```lua
-net.unregisterMsgHandler(id): nil
+net.unregisterMsgHandler(id: number): nil
 ```
 Un-register a message handler
 
@@ -468,9 +474,36 @@ Get the id of the next message handler
 
 ---
 
+### `multicastSubscribe`
+```lua
+net.multicastSubscribe(ip: number, handler: fun(ip: number, msg: NetMessage)): integer
+```
+Subscribe to a multicast group. IP must be between `224.0.0.0` (`0xe0000000`) and `239.255.255.255` (`0xefffffff`).
+
+#### Parameters
+- `ip: number` - Multicast group IP
+- `handler: fun(ip: number, msg: NetMessage)` - Multicast message handler
+
+#### Returns
+- `id: integer` - Handler Id, used to unregister subscriber
+
+---
+
+### `multicastUnsubscribe`
+```lua
+net.multicastUnsubscribe(ip: number, id: integer): nil
+```
+Remove a multicast subscription, uses ID from subscription
+
+#### Parameters
+- `ip: number` - Multicast group IP
+- `id: integer` - Handler Id, from `net.multicastSubscribe(ip, handler)`
+
+---
+
 ### `stringMessage`
 ```lua
-net.stringMessage(msg): string
+net.stringMessage(msg: NetMessage): string
 ```
 Returns a string version of the message for debug and logging.
 Includes: origin, destination, port, id, connection Id, type, and serialized body
@@ -485,7 +518,7 @@ Includes: origin, destination, port, id, connection Id, type, and serialized bod
 
 ### `open`
 ```lua
-net.open(port): nil
+net.open(port: number): nil
 ```
 Open the modem on port
 
@@ -496,7 +529,7 @@ Open the modem on port
 
 ### `ping`
 ```lua
-net.ping(dest): nil
+net.ping(dest: NetAddress|String): nil
 ```
 Ping destination and print time
 
@@ -507,7 +540,7 @@ Ping destination and print time
 
 ### `splitUrl(url)`
 ```lua
-net.splitUrl(url): string?, string, string
+net.splitUrl(url: string): string?, string, string
 ```
 Split a url string
 
@@ -515,7 +548,7 @@ Split a url string
 - `url: string` - URL string: `protocol://domain/path`
 
 #### Returns
-- `protocol: string?` * Protocol string (if provided)
+- `protocol: string?` * Protocol string (if provided, else `nil`)
 - `domain: string` - Domain, including sub domains
 - `path: string` - Path with no leading `/`
 
@@ -537,7 +570,7 @@ abc/def
 
 ### `setLogVerbose(vb)`
 ```lua
-net.setLogVerbose(vb): nil
+net.setLogVerbose(vb: boolean): nil
 ```
 Sets if the net module should log all messages
 
@@ -571,7 +604,7 @@ Networking message struct
 | `header: NetMessage.Header` | Header table |
 | `body: nil\|table\|string` | Message body |
 | `msgid: number` | Message ID |
-| `reply: function` | Reply to this message (equivalent to `net.reply()`) |
+| `reply: fun(self, port: number, head: NetMessage.Header, body: nil\|table\|string)` | Reply to this message (equivalent to `net.reply()`) |
 
 ### NetMessage.Header
 
