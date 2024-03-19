@@ -126,12 +126,12 @@ Write a line to the log file
 
 ### `getTimeString`
 ```lua
-Queue:getTimeString(): return
+Queue:getTimeString(): string
 ```
-Get a formatted string for the current time
+Get a formatted string for the current time. Formatted (`HH:MM:SS.mmmm`)
 
 #### Returns
-- `time: string` - Decryption
+- `time: string`
 
 ---
 
