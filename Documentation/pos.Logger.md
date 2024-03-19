@@ -128,7 +128,7 @@ Write a line to the log file
 ```lua
 Queue:getTimeString(): string
 ```
-Get a formatted string for the current time. Formatted (`HH:MM:SS.mmmm`)
+Get a formatted string for the current time. Formatted `HH:MM:SS.mmmm`
 
 #### Returns
 - `time: string`
