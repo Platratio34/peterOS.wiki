@@ -21,7 +21,7 @@ _G.pos
 
 | Variable | Description |
 | --- | --- |
-| [`log: Logger`] | OS log |
+| [`log: pos.Logger`] | OS log |
 
 ## Sub-Modules
 
