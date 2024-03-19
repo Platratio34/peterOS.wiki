@@ -29,11 +29,11 @@ _G.pos
 
 ## Classes
 
-[`Config`](pos.Logger)
+[`Config`](pos.Config)
 
 [`Logger`](pos.Logger)
 
-[`Parser`](pos.Logger)
+[`Parser`](pos.Parser)
 
 [`Queue`](pos.Queue)
 
