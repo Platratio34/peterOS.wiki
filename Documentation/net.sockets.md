@@ -15,7 +15,7 @@ _G.net.sockets
 | [`getSocket(name)`](#getSocket) | [`NetSocket?`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket) | Gets named socket |
 | [`closeSocket(name)`](#closeSocket) | `nil` | Closes the named socket and removes it |
 | [`listSockets()`](#listSockets) | `string[]` | Get a list of the names of all tracked sockets |
-| [`NetSocket(remote, port)`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket#Constructor) | [`NetSocket`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket) |  |
+| [`NetSocket(remote, port)`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket#constructor-_gnetsocketsnetsocketremote-port) | [`NetSocket`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket) |  |
 
 ## Variables
 
