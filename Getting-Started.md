@@ -33,6 +33,11 @@ sudo [program] [arguments...]
 ```
 Stands for: super user do. It allows you to run another program as the super user, but does not keep you logged in as the super user.
 
+### `su` & `logout`
+If you are going to need to run a bunch of actions as the super user, you can user `su` to switch the super user, then `logout` when you are done.
+
+It is recommended to use `sudo` when possible as it limits accidents when doing things as the super user.
+
 ### `password`
 Allows you to change the super user password, requires you to enter the current password.
 
@@ -56,5 +61,8 @@ Installing programs requires you to be logged in as the super user using either 
 Specific information can be found on the [pgm-get GitHub repository](https://github.com/peterOS-pgm-get/pgm-get).
 
 ### `osUpdate`
+```console
+osUpdate [y] [-v version]
+```
 OS Update allows you to update the operating system version.
 Pass `y` as the first argument to skip the overwrite prompt.
