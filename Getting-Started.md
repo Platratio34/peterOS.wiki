@@ -18,7 +18,7 @@ Finished Loading PeterOS Vx.x
 
 home>
 ```
-If not, consult the [FAQ](https://github.com/Platratio34/peterOS/wiki/FAQ) for help solving the error on screen.
+If not, consult the [FAQ](FAQ) for help solving the error on screen.
 
 ## Super User
 
@@ -38,7 +38,7 @@ Allows you to change the super user password, requires you to enter the current 
 
 ## File system tree
 
-PeterOS uses a unix like file system tree.
+PeterOS uses a Unix like file system tree.
 This means that most of you personal files will be under `/home/` rather than in the computer root.
 
 ### Startup scripts
@@ -46,14 +46,14 @@ Any file under `/home/startup/` will be run whenever the computer starts.
 This can be used to automatically mount FTP connections, or similar actions.
 
 ### OS files
-Any file in the root directory of the computer or under `/os/` are part of the operating system, and therefore can not be edited without super user permissions. Programs are installed under `/os/bin/[programName]/` by `pgm-get`, and `/os/lib/` contains several useful libraries that can be gotten in lua with `pos.require(path)`.
+Any file in the root directory of the computer or under `/os/` are part of the operating system, and therefore can not be edited without super user permissions. Programs are installed under `/os/bin/[programName]/` by `pgm-get`, and `/os/lib/` contains several useful libraries that can be gotten in Lua with `pos.require(path)`.
 
 ## Programs
 
 ### `pgm-get`
 Program-get is the default program installation program, and can be used to install and update all of the programs I have created for the operating system.
 Installing programs requires you to be logged in as the super user using either `sudo` or `su`.
-Specific information can be found on the [pgm-get Github repository](https://github.com/peterOS-pgm-get/pgm-get).
+Specific information can be found on the [pgm-get GitHub repository](https://github.com/peterOS-pgm-get/pgm-get).
 
 ### `osUpdate`
 OS Update allows you to update the operating system version.

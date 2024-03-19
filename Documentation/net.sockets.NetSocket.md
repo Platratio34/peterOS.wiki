@@ -190,7 +190,7 @@ Processes an incoming packet
 
 ### `NetSocket.Message`
 
-Extends [`NetMessage`](https://github.com/Platratio34/peterOS/wiki/net#NetMessage)
+Extends [`NetMessage`](net#NetMessage)
 
 ## Fields
 | Variable | Description |
@@ -200,7 +200,7 @@ Extends [`NetMessage`](https://github.com/Platratio34/peterOS/wiki/net#NetMessag
 
 ### `NetSocket.Message.Header`
 
-Extends [`NetMessage.Header`](https://github.com/Platratio34/peterOS/wiki/net#NetMessageHeader)
+Extends [`NetMessage.Header`](net#NetMessageHeader)
 
 ## Fields
 | Variable | Description |

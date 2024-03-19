@@ -16,9 +16,9 @@ _G.user
 
 ## Classes
 
-[`LocalUser`](https://github.com/Platratio34/peterOS/wiki/user.LocalUser)
+[`LocalUser`](user.LocalUser)
 
-[`RemoteUser`](https://github.com/Platratio34/peterOS/wiki/user.RemoteUser)
+[`RemoteUser`](user.RemoteUser)
 
 # Detail
 

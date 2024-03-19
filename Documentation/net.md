@@ -59,7 +59,7 @@ _G.net
 
 ## Sub-Modules
 
-[`sockets`](#https://github.com/Platratio34/peterOS/wiki/net.sockets)
+[`sockets`](#net.sockets)
 
 # Detail
 

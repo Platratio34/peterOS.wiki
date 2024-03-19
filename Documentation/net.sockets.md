@@ -10,12 +10,12 @@ _G.net.sockets
 | Signature | Return | Description |
 | --- | --- | --- |
 | [`socketExists(name)`](#socketExits) | `boolean` | Returns if a socket with name exists |
-| [`makeSocket(name, remote, port)`](#makeSocket) | [`NetSocket`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket) | Make a new named socket. **CLOSES SOCKET IF ONE EXISTS** |
-| [`getOrMakeSocket(name, remote, port)`](#getOrMakeSocket) | [`NetSocket`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket) | Gets named socket, or creates one if not present, returning the socket |
-| [`getSocket(name)`](#getSocket) | [`NetSocket?`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket) | Gets named socket |
+| [`makeSocket(name, remote, port)`](#makeSocket) | [`NetSocket`](net.sockets.NetSocket) | Make a new named socket. **CLOSES SOCKET IF ONE EXISTS** |
+| [`getOrMakeSocket(name, remote, port)`](#getOrMakeSocket) | [`NetSocket`](net.sockets.NetSocket) | Gets named socket, or creates one if not present, returning the socket |
+| [`getSocket(name)`](#getSocket) | [`NetSocket?`](net.sockets.NetSocket) | Gets named socket |
 | [`closeSocket(name)`](#closeSocket) | `nil` | Closes the named socket and removes it |
 | [`listSockets()`](#listSockets) | `string[]` | Get a list of the names of all tracked sockets |
-| [`NetSocket(remote, port)`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket#constructor-_gnetsocketsnetsocketremote-port) | [`NetSocket`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket) |  |
+| [`NetSocket(remote, port)`](net.sockets.NetSocket#constructor-_gnetsocketsnetsocketremote-port) | [`NetSocket`](net.sockets.NetSocket) |  |
 
 ## Variables
 
@@ -25,7 +25,7 @@ _G.net.sockets
 
 ## Classes
 
-[`NetSocket`](https://github.com/Platratio34/peterOS/wiki/net.sockets.NetSocket)
+[`NetSocket`](net.sockets.NetSocket)
 
 # Detail
 

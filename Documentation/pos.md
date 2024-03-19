@@ -15,7 +15,7 @@ _G.pos
 | [`versionId()`](#versionId) | `string` | Get the current PeterOS version ID (`vX.X` or `vX.X-dev`) |
 | [`require(path)`](#require) | `any` | Require packages from `/os/` and `/os/lib/` |
 
-[Event Handling](https://github.com/Platratio34/peterOS/wiki/events)
+[Event Handling](events)
 
 ## Variables
 
@@ -25,17 +25,17 @@ _G.pos
 
 ## Sub-Modules
 
-[`gui`](https://github.com/Platratio34/peterOS/wiki/gui)
+[`gui`](gui)
 
 ## Classes
 
-[`Config`](https://github.com/Platratio34/peterOS/wiki/pos.Logger)
+[`Config`](pos.Logger)
 
-[`Logger`](https://github.com/Platratio34/peterOS/wiki/pos.Logger)
+[`Logger`](pos.Logger)
 
-[`Parser`](https://github.com/Platratio34/peterOS/wiki/pos.Logger)
+[`Parser`](pos.Logger)
 
-[`Queue`](https://github.com/Platratio34/peterOS/wiki/pos.Queue)
+[`Queue`](pos.Queue)
 
 # Detail
 
