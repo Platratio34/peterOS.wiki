@@ -8,8 +8,13 @@
 
 ## Documentation
 - [pos](pos)
+  - [Config](pos.Config)
+  - [Logger](pos.Logger)
+  - [Parser](pos.Parser)
   - [Queue](pos.Queue)
 - [user](user)
+  - [LocalUser](user.LocalUser)
+  - [RemoteUser](user.RemoteUser)
 - [net](net)
   - [sockets](net.sockets)
     - [NetSocket](net.sockets.NetSocket)

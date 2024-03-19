@@ -4,12 +4,12 @@
 
 Networking Socket handler
 
-## Constructor: `_G.net.sockets.NetSocket(remote, port)`
+## Constructor: `_G.net.sockets.NetSocket(remote, port?)`
 Instantiate a new network socket
 
 ### Parameters
 - `remote: string|NetAddress` - Address of the other end of the socket
-- `port: number` - Port for the socket
+- `port?: number` - *(Optional)* Port for the socket (Defaults to [`net.standardPorts.network`](net#standardports))
 
 ## Fields
 | Variable | Description |
@@ -39,12 +39,12 @@ Instantiate a new network socket
 ## Instance Functions
 | Signature | Return | Description |
 |-----------|--------|-------------|
-| [`__init__(remote, port)`](#__init__) | `NetSocket` | **PRIVATE** *Internal* Initialize the socket |
+| [`__init__(remote, port?)`](#__init__) | `NetSocket` | **PACKAGE** *Internal* Initialize the socket |
 | [`send(data)`](#send) | `nil` | Send a data packet through the socket |
 | [`open()`](#open) | `nil` | Open the socket. Must be called before trying to send data. |
 | [`close()`](#close) | `nil` | Closes the socket and sends close message. |
 | [`hasData()`](#hasDat) | `boolean` | Check if the socket has any data waiting to be pulled from it |
-| [`poll(time)`](#poll) | `any?` | Get the next packet's data if present |
+| [`poll(time?)`](#poll) | `any?` | Get the next packet's data if present |
 | [`isOpen()`](#isOpen) | `boolean` | Returns if the socket has been opened |
 | [`_sendDataPacket(packet)`](#_sendDataPacket) | `nil` | **PROTECTED** Send a data packet to he remote |
 | [`_sendPacket(packet)`](#_sendPacket) | `nil` | **PROTECTED** Send a generic packet top the remote |
@@ -62,15 +62,15 @@ Instantiate a new network socket
 
 ### `__init__`
 ```lua
-NetSocket:__init__(remote: string|NetAddress, port: number): nil
+NetSocket:__init__(remote: string|NetAddress, port?: number): nil
 ```
-**PRIVATE**
+**PACKAGE**
 
 Initialize the socket
 
 #### Parameters
 - `remote: string|NetAddress` - Address of the other end of the socket
-- `port: number` - Port for the socket
+- `port?: number` - Port for the socket (Defaults to [`net.standardPorts.network`](net#standardports))
 
 ---
 
@@ -114,17 +114,19 @@ Check if the socket has any data waiting to be pulled from it
 
 ---
 
-### `hasData`
+### `poll`
 ```lua
-NetSocket:hasData(time: number?): boolean
+NetSocket:poll(time?: number): boolean
 ```
 Get the next packet's data if present, else returns `nil`
 
 #### Parameters
-- `time: number?` - *Optional* Wait time for next packet, omit to not wait
+- `time?: number` - *Optional* Wait time for next packet, omit to not wait
 
 #### Returns
-- `data: any?` Next packet from socket or nil if no more packets left
+- `data: any?` Next packet from socket or `nil` if no more packets left
+
+---
 
 ---
 
@@ -205,5 +207,5 @@ Extends [`NetMessage.Header`](net#NetMessageHeader)
 ## Fields
 | Variable | Description |
 |----------|-------------|
-| `originSocketId: number?` | Origin NAT socket ID |
-| `destSocketId: number?` | Destination NAT socket ID |
+| `originSocketId?: number` | Origin NAT socket ID |
+| `destSocketId?: number` | Destination NAT socket ID |

@@ -24,9 +24,9 @@ _G.net
 | [`getCModem()`](#getCModem) | `table?` | Gets the currently used modem |
 | [`setup(mdm, ip)`](#setup) | `boolean` | Setup the network module, returns false on a failure |
 | [`send(port, dest, msgType, body)`](#send) | `number` | Send a message with a type header |
-| [`sendSync(port, dest, msgType, body, timeout)`](#sendSync) | `NetMessage\|string` | Send a message with a type header, and waits for the reply |
+| [`sendSync(port, dest, msgType, body, timeout?)`](#sendSync) | `NetMessage\|string` | Send a message with a type header, and waits for the reply |
 | [`sendAdv(port, dest, head, body)`](#sendAdv) | `number` | Send a message with a custom header |
-| [`sendAdvSync(port, dest, head, body, timeout)`](#sendAdvSync) | `NetMessage\|string` | Send a message with a custom header, and waits for the reply |
+| [`sendAdvSync(port, dest, head, body, timeout?)`](#sendAdvSync) | `NetMessage\|string` | Send a message with a custom header, and waits for the reply |
 | [`reply(port, old, head, body)`](#reply) | `number` | Reply to a message |
 | [`waitForMsg(port, time)`](#waitForMsg) | `NetMessage\|string` | Waits for a message on a particular port, with a timeout |
 | [`waitForMsgAdv(port, time, check)`](#waitForMsgAdv) | `NetMessage\|string` | Waits for a message on a particular port, with a timeout |
@@ -239,13 +239,13 @@ Gets the currently used modem
 
 ### `setup`
 ```lua
-net.setup(mdm: table?, ip: number?): boolean
+net.setup(mdm?: table, ip?: number): boolean
 ```
 Setup the network module, returns false on a failure
 
 #### Parameters
-- `mdm: table?` - *(Optional)* Primary modem
-- `ip: number?` - *(Optional)* Numeric IP address 
+- `mdm?: table` - *(Optional)* Primary modem
+- `ip?: number` - *(Optional)* Numeric IP address 
 
 #### Returns
 - `setup: boolean` - If the module is not setup
@@ -270,7 +270,7 @@ Send a message with a type header
 
 ### `sendSync`
 ```lua
-net.sendSync(port: number, dest: string|NetAddress, msgType: string, body: nil|table|string, timeout: number?): NetMessage|string
+net.sendSync(port: number, dest: string|NetAddress, msgType: string, body: nil|table|string, timeout?: number): NetMessage|string
 ```
 Send a message with a type header, and waits for the reply.
 Returns the message, `"setup_fail"`, `"sent_fail"`, or `"timeout"` after timeout
@@ -280,7 +280,7 @@ Returns the message, `"setup_fail"`, `"sent_fail"`, or `"timeout"` after timeout
 - `dest: number|string` - Destination IP address, HW address, or hostname
 - `msgType: string` - Message type
 - `body: nil|table|string` - Message body
-- `timeout: number?` - Reply timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
+- `timeout?: number` - *(Optional)* Reply timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
 
 #### Returns
 - `rsp: NetMessage|string` - Response message, or error string
@@ -306,7 +306,7 @@ Send a message with a custom header
 
 ### `sendAdvSync`
 ```lua
-net.sendAdvSync(port: number, dest: NetAddress|string, head: NetMessage.Header, body: nil|table|string, timeout: number?): NetMessage|string
+net.sendAdvSync(port: number, dest: NetAddress|string, head: NetMessage.Header, body: nil|table|string, timeout?: number): NetMessage|string
 ```
 Send a message with a custom header, and waits for the reply.
 Returns the message, `"setup_fail"`, `"send_fail"`, or `"timeout"` after timeout
@@ -316,7 +316,7 @@ Returns the message, `"setup_fail"`, `"send_fail"`, or `"timeout"` after timeout
 - `dest: NetAddress|string` - Destination IP address, HW address, or hostname
 - `head: NetMessage.Header` - Message header, should include type parameter
 - `body: nil|table|string` - Message body
-- `timeout: number?` - Reply timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
+- `timeout?: number` - *(Optional)* Reply timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
 
 #### Returns
 - `rsp: NetMessage|string` - Response message, or error string
@@ -342,13 +342,13 @@ Reply to a message
 
 ### `waitForMsg`
 ```lua
-net.waitForMsg(port: number, time: number?): NetMessage|string
+net.waitForMsg(port: number, time: number): NetMessage|string
 ```
-Waits for a message on a particular port, with a timeout
+Waits for a message on a particular port, with a timeout.
 
 #### Parameters
 - `port: number` - Network port to listen on (`-1` for any)
-- `time: number?` - *(Optional)* Timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
+- `time?: number` - *(Optional)* Timeout in seconds (default is `net.DEFAULT_TIMEOUT` seconds, set to `-1` to disable)
 
 #### Returns
 - `rsp: NetMessage|string` - Message or error string

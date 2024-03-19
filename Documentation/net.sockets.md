@@ -15,7 +15,7 @@ _G.net.sockets
 | [`getSocket(name)`](#getSocket) | [`NetSocket?`](net.sockets.NetSocket) | Gets named socket |
 | [`closeSocket(name)`](#closeSocket) | `nil` | Closes the named socket and removes it |
 | [`listSockets()`](#listSockets) | `string[]` | Get a list of the names of all tracked sockets |
-| [`NetSocket(remote, port)`](net.sockets.NetSocket#constructor-_gnetsocketsnetsocketremote-port) | [`NetSocket`](net.sockets.NetSocket) |  |
+| [`NetSocket(remote, port?)`](net.sockets.NetSocket#constructor-_gnetsocketsnetsocketremote-port%3F) | [`NetSocket`](net.sockets.NetSocket) |  |
 
 ## Variables
 

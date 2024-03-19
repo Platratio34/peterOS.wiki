@@ -17,7 +17,7 @@ Instantiate a new network socket
 ## Instance Functions
 | Signature | Return | Description |
 |-----------|--------|-------------|
-| [`__init__()`](#__init__) | `nil` | **PRIVATE** Initialize the queue |
+| [`__init__()`](#__init__) | `nil` | **PACKAGE** Initialize the queue |
 | [`enqueue(item)`](#enqueue) | `nil` | Adds an item to the end of the queue |
 | [`dequeue()`](#dequeue) | `any?` | Removes the first item from the queue and return it |
 | [`peek()`](#peek) | `any?` | Return the fist item in the queue without removing it |
@@ -32,7 +32,7 @@ Instantiate a new network socket
 ```lua
 Queue:__init__(): nil
 ```
-**PRIVATE**
+**PACKAGE**
 
 Initialize the queue
 
