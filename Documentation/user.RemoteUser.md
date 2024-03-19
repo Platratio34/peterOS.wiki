@@ -1,6 +1,6 @@
 # Class: `RemoteUser`
 
-Extends [`user.LocalUser`](#user.LocalUser)
+Extends [`user.LocalUser`](user.LocalUser)
 
 PeterOS Remote user object. No public constructor.
 
