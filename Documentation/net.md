@@ -478,6 +478,8 @@ Get the id of the next message handler
 ```lua
 net.multicastSubscribe(ip: number, handler: fun(ip: number, msg: NetMessage)): integer
 ```
+**v1.8**
+
 Subscribe to a multicast group. IP must be between `224.0.0.0` (`0xe0000000`) and `239.255.255.255` (`0xefffffff`).
 
 #### Parameters
@@ -493,6 +495,8 @@ Subscribe to a multicast group. IP must be between `224.0.0.0` (`0xe0000000`) an
 ```lua
 net.multicastUnsubscribe(ip: number, id: integer): nil
 ```
+**v1.8**
+
 Remove a multicast subscription, uses ID from subscription
 
 #### Parameters

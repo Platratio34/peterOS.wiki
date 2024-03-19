@@ -1,3 +1,5 @@
+**v1.8**
+
 # Class: `NetSocket`
 
 Networking Socket handler
