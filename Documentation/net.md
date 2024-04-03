@@ -625,7 +625,7 @@ Networking message header table
 | `conId: number?` | NAT connection ID |
 | `destConId: number?` | Destination NAT connection ID |
 | `originDomain: string?` | **REPLY ONLY** Domain the request was sent to |
-| `certificate: net.Certificate?` | Domain the request was sent to |
+| `certificate: net.Certificate?` | Certificate |
 
 ### NetAddress
 
