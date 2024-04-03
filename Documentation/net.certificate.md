@@ -1,0 +1,109 @@
+**v1.8**
+
+```lua
+_G.net.certificate
+```
+# Overview
+
+## Functions
+
+| Signature | Return | Description |
+| --- | --- | --- |
+| [`init()`](#init) | `boolean` | Initialize the certificate module (ran in net init) |
+| [`check(cert: net.Certificate)`](#check) | `boolean` | Check if a certificate is valid |
+| [`getKey(msg: NetMessage)`](#getKey) | `byteArray?` | Get public encryption key for origin from certificate, cache, or header. |
+| [`copy(cert: net.Certificate)`](#copy) | `net.Certificate` | Copy a certificate |
+| [`saveCache()`](#saveCache) | `boolean` | Save the certificate cache |
+
+## Variables
+
+| Variable | Description |
+| --- | --- |
+| [`available: boolean`] | If the certificate module is available, `false` if CCA certificate could not be loaded |
+
+## Classes
+
+[`net.Certificate`](#net.Certificate)
+
+# Detail
+
+## Functions
+
+### ``
+```lua
+net.certificate.init(): boolean
+```
+Initialize the certificate module (ran in net init)
+
+#### Returns
+- `available: boolean`
+
+---
+
+### ``
+```lua
+net.certificate.check(cert: net.Certificate): boolean
+```
+Check if a certificate is valid
+
+#### Parameters
+- `cert: Net.Certificate`
+
+#### Returns
+- `valid: boolean`
+
+---
+
+### ``
+```lua
+net.certificate.getKey(msg: NetMessage): byteArray?
+```
+Get public encryption key for origin from certificate, cache, or header.
+
+#### Parameters
+- `msg: NetMessage`
+
+#### Returns
+- `key: byteArray?` - Public encryption key **OR** `nil` if provided certificate could not be verified
+
+---
+
+### ``
+```lua
+net.certificate.copy(cert: net.Certificate): net.Certificate
+```
+Copy a certificate
+
+#### Parameters
+- `cert: net.Certificate`
+
+#### Returns
+- `copy: net.Certificate`
+
+---
+
+### ``
+```lua
+net.certificate.saveCache(): boolean
+```
+Save the certificate cache
+
+#### Returns
+- `saved: boolean`
+
+---
+
+## Classes
+
+### `net.Certificate`
+
+#### Fields
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | `string` | Node ID |
+| `origin` | `string?` | Origin name (domain) |
+| `key` | `byteArray` | Node encryption public key |
+| `canSign` | `boolean?` | If this node may sign for others |
+| `signer` | `string` | Signer's Node ID |
+| `signature` | `byteArray` | Signature with signer's private key *(NOT SIGNED)* |
+| `parent` | `net.Certificate?` | Signer's certificate *(NOT SIGNED)* |
