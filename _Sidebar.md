@@ -18,5 +18,6 @@
 - [net](net)
   - [sockets](net.sockets)
     - [NetSocket](net.sockets.NetSocket)
+  - [certificate](net.certificate)
 
 [String Library](String-library)
