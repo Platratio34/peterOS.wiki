@@ -19,7 +19,7 @@ _G.net.certificate
 
 | Variable | Description |
 | --- | --- |
-| [`available: boolean`] | If the certificate module is available, `false` if CCA certificate could not be loaded |
+| `available: boolean` | If the certificate module is available, `false` if CCA certificate could not be loaded |
 
 ## Classes
 
@@ -29,7 +29,7 @@ _G.net.certificate
 
 ## Functions
 
-### ``
+### `init`
 ```lua
 net.certificate.init(): boolean
 ```
@@ -40,7 +40,7 @@ Initialize the certificate module (ran in net init)
 
 ---
 
-### ``
+### `check`
 ```lua
 net.certificate.check(cert: net.Certificate): boolean
 ```
@@ -54,7 +54,7 @@ Check if a certificate is valid
 
 ---
 
-### ``
+### `getKey`
 ```lua
 net.certificate.getKey(msg: NetMessage): byteArray?
 ```
@@ -68,7 +68,7 @@ Get public encryption key for origin from certificate, cache, or header.
 
 ---
 
-### ``
+### `copy`
 ```lua
 net.certificate.copy(cert: net.Certificate): net.Certificate
 ```
@@ -82,7 +82,7 @@ Copy a certificate
 
 ---
 
-### ``
+### `saveCache`
 ```lua
 net.certificate.saveCache(): boolean
 ```
@@ -100,7 +100,7 @@ Save the certificate cache
 #### Fields
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `string` | Node ID (domain is applicable) |
+| `id` | `string` | Node ID (domain if applicable) |
 | `key` | `byteArray` | Node encryption public key |
 | `canSign` | `boolean?` | If this node may sign for **ANY** others, if absent or false, may only sign for derivatives |
 | `validUntil` | `number` | Certificate expiration time in UTC epoch milliseconds (check with `os.epoch('utc')`) |
