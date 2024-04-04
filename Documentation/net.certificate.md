@@ -104,6 +104,6 @@ Save the certificate cache
 | `key` | `byteArray` | Node encryption public key |
 | `canSign` | `boolean?` | If this node may sign for **ANY** others, if absent or false, may only sign for derivatives |
 | `validUntil` | `number` | Certificate expiration time in UTC epoch milliseconds (check with `os.epoch('utc')`) |
-| `signer` | `string` | Signer's Node ID |
-| `signature` | `byteArray` | Signature with signer's private key *(NOT SIGNED)* |
-| `parent` | `net.Certificate?` | Signer's certificate *(NOT SIGNED)* |
+| `issuer` | `string` | Issuer's Node ID |
+| `signature` | `byteArray` | Signature with issuer's private key *(NOT SIGNED)* |
+| `parent` | `net.Certificate?` | Issuer's certificate *(NOT SIGNED)* |
