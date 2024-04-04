@@ -219,3 +219,33 @@ For example:
 > ```json
 > {"domain":"*", "port":10021, "hostname":"server.lan"}
 > ```
+
+### Certificates & CAs
+**v1.8**
+
+Certificates allow clients to verify the authenticity of servers.
+Certificates are issued by a Certificate Authority (CA), witch in turn may have been issued by another CA, or the Central Certificate Authority (CCA).
+While everyone can issue [derivate certificates](#derivative_certificates), the CCA may issue an general CA certificate than can issue certificates with arbitrary ID.
+By this method, certificates for servers can be verified by a chain of certificates leading back to the CCA.
+For servers with a domain, the Certificate ID must match the domain, however, one server could have multiple certificates issued to it under different IDs.
+
+Certificates include the public key of the server they were issued, the expiration time, and the issuer's ID.
+The certificate is then signed by the issuer's private key.
+If the certificate was issued by a intermediate certificate, it should also include (unsigned) the issuer's certificate and parent chain of certificates.
+
+#### Derivative Certificates
+
+All certificate holders can issue a derivative certificate who's ID ends with the issuer's ID, and that expires no later than the issuer's.
+For example: The holder of `xyz.com` can issue a derivate certificate with the ID `abc.xyz.com`.
+
+> [!IMPORTANT]
+> If derivative certificates are used, they should generally be sent with their parent chain to ensure that clients can verify them.
+
+#### Verification
+
+To verify a certificate, the client must know the public key of the issuer, with witch they can verify the signature on the certificate.
+In addition to the signature, the client checks if the certificate is expired, and that the issuer was allowed to issue it.
+Once it has been verified, the client may cache it.
+
+> [!CAUTION]
+> Because the CCA's certificate is self signed (there is no one higher than them to sign it), it must be acquired from a trusted source, such as copying it from a computer that already has it.
