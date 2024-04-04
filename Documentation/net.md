@@ -59,9 +59,11 @@ _G.net
 
 ## Sub-Modules
 
-[`sockets`](#net.sockets)
-[`encrypt`](#net.encrypt)
-[`certificate`](#net.certificate)
+[`sockets`](net.sockets)
+
+[`encrypt`](net.encrypt)
+
+[`certificate`](net.certificate)
 
 # Detail
 
