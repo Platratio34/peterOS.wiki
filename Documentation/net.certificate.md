@@ -23,7 +23,7 @@ _G.net.certificate
 
 ## Classes
 
-[`net.Certificate`](#net.Certificate)
+[`net.Certificate`](#netcertificate)
 
 # Detail
 
