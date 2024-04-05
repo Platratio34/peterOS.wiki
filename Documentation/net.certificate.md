@@ -14,6 +14,7 @@ _G.net.certificate
 | [`getKey(msg: NetMessage)`](#getKey) | `byteArray?` | Get public encryption key for origin from certificate, cache, or header. |
 | [`copy(cert: net.Certificate)`](#copy) | `net.Certificate` | Copy a certificate |
 | [`saveCache()`](#saveCache) | `boolean` | Save the certificate cache |
+| [`addCert(msg: NetMessage)`](#addCert) | `NetMessage` | Add applicable self certificate to outgoing message |
 
 ## Variables
 
@@ -90,6 +91,22 @@ Save the certificate cache
 
 #### Returns
 - `saved: boolean`
+
+---
+
+### `addCert`
+```lua
+net.certificate.addCert(msg: NetMessage): NetMessage
+```
+Add applicable self certificate to outgoing message.
+
+Attempts to renew certificate if near expiration
+
+#### Parameters
+- `msg: NetMessage`
+
+#### Returns
+- `msg: NetMessage`
 
 ---
 
