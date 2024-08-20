@@ -121,6 +121,10 @@ Example file:
 ## Tags
 All tags that are equivalent to RTML elements have the same attributes as their associated tag **EXCEPT** the `type` attribute.
 
+In addition, the some attributes have special behavior if omitted
+- If the `x` attribute is omitted, its defaulted to `1`.
+- If the `y` attribute is omitted, its defaulted to the line after the lowest element before it in the file or `1` if it is the first element.
+
 ### `<RTML>`
 File header tag.
 Includes RTML-XML version and metadata
