@@ -20,6 +20,7 @@
     - [NetSocket](net.sockets.NetSocket)
   - [certificate](net.certificate)
   - [rtml](net.rtml)
+    - [RTMLContext](net.rtml.RTMLContext)
     - [rtmlLoader](net.rtml.rtmlLoader)
 
 [String Library](String-library)
