@@ -95,7 +95,7 @@ Some servers also support loading RTML as LUA object files.
 # RTML-XML file
 
 RTML can also be stored in an HTML like file using [XML](https://www.w3schools.com/xml/xml_whatis.asp).
-The [`os.net.rtml.rtmlLoader`](os.net.rtml.rtmlLoader) library provides functions for loading and parsing the RTML-XML
+The [`net.rtml.rtmlLoader`](net.rtml.rtmlLoader) library provides functions for loading and parsing the RTML-XML
 
 Example file:
 

@@ -19,6 +19,8 @@
   - [sockets](net.sockets)
     - [NetSocket](net.sockets.NetSocket)
   - [certificate](net.certificate)
+  - [rtml](net.rtml)
+    - [rtmlLoader](net.rtml.rtmlLoader)
 
 [String Library](String-library)
 
