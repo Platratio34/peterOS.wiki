@@ -23,6 +23,11 @@
     - [RTMLContext](net.rtml.RTMLContext)
     - [rtmlLoader](net.rtml.rtmlLoader)
 
+## Libraries
+- lib
+  - [xml](lib.xml)
+    - [XMLElement](lib.xml.XMLElement)
+
 [String Library](String-library)
 
 [RTML](RTML)
