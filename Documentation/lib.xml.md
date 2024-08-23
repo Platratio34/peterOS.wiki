@@ -3,6 +3,11 @@ local xml = pos.require('lib.xml')
 ```
 # Overview
 
+> [!IMPORTANT]
+> This is a loaded library and must loaded and referenced using `pos.require('lib.xml')`
+>
+> It is **NOT** injected into the global table
+
 ## Functions
 
 | Signature | Return | Description |
