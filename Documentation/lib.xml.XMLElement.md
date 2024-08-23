@@ -1,6 +1,6 @@
 # Class: `lib.xml.XMLElement`
 
-> [!IMPORTANT]
+> [!TIP]
 > The `XMLElement`'s children can be accessed with `XMLElement[i]` where `i` is the index of the child
 
 ## Constructor: `xml.XMLElement(name: string?)`
