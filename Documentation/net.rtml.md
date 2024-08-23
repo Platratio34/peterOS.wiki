@@ -3,6 +3,8 @@ _g.net.rtml
 ```
 > [!IMPORTANT]
 > The `net.rtml` module must be loaded with `pos.require('net.rtml')` before it can be used from the global table
+>
+> Unlike normal libraries it **IS** injected into the global table and a local reference is not required
 
 # Overview
 

@@ -1,5 +1,7 @@
 [Home](Home)
 
+## Help / Information
+
 [FAQ](FAQ)
 
 [Getting Started](Getting_Started)
@@ -7,6 +9,8 @@
 [Networking](Networking)
 
 ## Documentation
+
+### OS Modules
 - [pos](pos)
   - [Config](pos.Config)
   - [Logger](pos.Logger)
@@ -23,10 +27,12 @@
     - [RTMLContext](net.rtml.RTMLContext)
     - [rtmlLoader](net.rtml.rtmlLoader)
 
-## Libraries
+### Libraries
 - lib
   - [xml](lib.xml)
     - [XMLElement](lib.xml.XMLElement)
+
+### Other
 
 [String Library](String-library)
 

@@ -1,6 +1,11 @@
 ```lua
-pos.require('net.rtml.rtmlLoader')
+local rtmlLoader = pos.require('net.rtml.rtmlLoader')
 ```
+
+> [!IMPORTANT]
+> This is a loaded library and must loaded and referenced using `'net.rtml.rtmlLoader'`
+>
+> It is **NOT** injected into the global table
 
 # Overview
 

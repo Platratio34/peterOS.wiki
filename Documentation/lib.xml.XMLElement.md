@@ -6,6 +6,9 @@
 ## Constructor: `xml.XMLElement(name: string?)`
 Create a new XMLElement
 
+> [!IMPORTANT]
+> The constructor for `XMLElement` is part of the [xml library](lib.xml)
+
 #### Parameters
 - `name: string?` - *(Optional)* Name of the XML element
 
