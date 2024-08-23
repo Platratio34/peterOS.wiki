@@ -47,7 +47,9 @@ Queue:__init__(name: string, pass: string, perms: {string: boolean}): nil
 Initialize a new LocalUser
 
 #### Parameters
-- `name: type` - Description
+- `name: string` - Username
+- `pass: string` - Plain-text password
+- `perms: {string: boolean}` - Permission tree
 
 ---
 
