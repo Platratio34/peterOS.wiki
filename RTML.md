@@ -100,7 +100,7 @@ The [`net.rtml.rtmlLoader`](net.rtml.rtmlLoader) library provides functions for 
 Example file:
 
 ```xml
-<RTML version = 1>
+<RTML version = 1 />
 <body>
     <text x = 1, y = 1 >
         Some text here
