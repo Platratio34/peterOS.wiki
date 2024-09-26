@@ -100,23 +100,27 @@ The [`net.rtml.rtmlLoader`](net.rtml.rtmlLoader) library provides functions for 
 Example file:
 
 ```xml
-<RTML version = 1 />
-<body>
-    <text x = 1, y = 1 >
-        Some text here
-    </text>
-    <link x = 1, y = 1, href = "link" >
-        Link text
-    </link>
-    <dom-link x = 1, y = 1, href = "abc.com/page" >
-        Link text
-    </dom-link>
-    <input x = 1, y = 1, len = 5, hide = false, name = "input-name", next = "input2" />
-    <button x = 1, y = 1, action = "SUBMIT" >
-        Button text
-    </button>
-</body>
+<?xml version="1.0" encoding="UTF-8"?>
+<RTML version="1">
+    <body>
+        <text x="1" y="1" >
+            Some text here
+        </text>
+        <link x="1" y="1" href="link" >
+            Link text
+        </link>
+        <dom-link x="1" y="1" href="abc.com/page" >
+            Link text
+        </dom-link>
+        <input x="1" y="1" len="5" hide="false" name="input-name" next="input2" />
+        <button x="1" y="1" action="SUBMIT" >
+            Button text
+        </button>
+    </body>
+</RTML>
 ```
+
+And XSD schema can be found at [https://github.com/Platratio34/peterOS/tree/v1.8/os/net/rtml/rtml.xsd](https://github.com/Platratio34/peterOS/tree/v1.8/os/net/rtml/rtml.xsd)
 
 ## Tags
 All tags that are equivalent to RTML elements have the same attributes as their associated tag **EXCEPT** the `type` attribute.
