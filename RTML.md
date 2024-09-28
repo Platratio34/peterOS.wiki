@@ -80,7 +80,7 @@ Sends the ID of the button that was pushed.
 Message body:
 ```lua
 {
-    type = 'BUTTON_SUBMIT',
+    type = 'BUTTON_PUSH',
     id = 'button_id'
 }
 ```
